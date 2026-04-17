@@ -19,6 +19,7 @@ model User {
   updatedAt      DateTime        @updatedAt
   vendorProfile  VendorProfile?
   orders         Order[]
+  rentalBookings RentalBooking[]
   communityPosts CommunityPost[]
 }
 
@@ -53,15 +54,30 @@ model Produce {
 }
 
 model RentalSpace {
-  id         Int           @id @default(autoincrement())
-  vendorId   Int
-  location   String
-  size       String
-  price      Decimal       @db.Decimal(10, 2)
-  availability Boolean
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  vendor     VendorProfile @relation(fields: [vendorId], references: [id])
+  id             Int             @id @default(autoincrement())
+  vendorId       Int
+  location       String
+  size           String
+  price          Decimal         @db.Decimal(10, 2)
+  availability   Boolean
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  vendor         VendorProfile   @relation(fields: [vendorId], references: [id])
+  rentalBookings RentalBooking[]
+}
+
+model RentalBooking {
+  id             Int           @id @default(autoincrement())
+  userId         Int
+  rentalSpaceId  Int
+  startDate      DateTime
+  endDate        DateTime
+  totalPrice     Decimal       @db.Decimal(10, 2)
+  status         String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  user           User          @relation(fields: [userId], references: [id])
+  rentalSpace    RentalSpace   @relation(fields: [rentalSpaceId], references: [id])
 }
 
 model Order {
