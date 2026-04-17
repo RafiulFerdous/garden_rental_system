@@ -1,0 +1,5 @@
+const MARKETPLACE_CATEGORIES = ["SEEDS", "TOOLS", "PRODUCE"];
+
+module.exports = {
+  MARKETPLACE_CATEGORIES,
+};

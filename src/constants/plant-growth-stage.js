@@ -1,0 +1,14 @@
+const PLANT_GROWTH_STAGES = [
+  "SEED",
+  "GERMINATION",
+  "SEEDLING",
+  "VEGETATIVE",
+  "FLOWERING",
+  "FRUITING",
+  "HARVEST_READY",
+  "HARVESTED",
+];
+
+module.exports = {
+  PLANT_GROWTH_STAGES,
+};

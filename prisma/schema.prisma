@@ -17,8 +17,14 @@ model User {
   status         String
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
+  marketplaceListings           MarketplaceListing[]      @relation("MarketplaceSellerListings")
+  marketplaceOrders             MarketplaceOrder[]        @relation("MarketplaceBuyerOrders")
+  marketplaceSales              MarketplaceOrder[]        @relation("MarketplaceSellerOrders")
+  marketplaceBoughtTransactions MarketplaceTransaction[]  @relation("MarketplaceBuyerTransactions")
+  marketplaceSoldTransactions   MarketplaceTransaction[]  @relation("MarketplaceSellerTransactions")
   vendorProfile  VendorProfile?
   orders         Order[]
+  plants         Plant[]
   rentalBookings RentalBooking[]
   communityPosts CommunityPost[]
 }
@@ -78,8 +84,41 @@ model RentalBooking {
   status         String
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
+  plants         Plant[]
   user           User          @relation(fields: [userId], references: [id])
   rentalSpace    RentalSpace   @relation(fields: [rentalSpaceId], references: [id])
+}
+
+model Plant {
+  id                  Int              @id @default(autoincrement())
+  userId              Int
+  rentalBookingId     Int
+  name                String
+  species             String
+  growthStage         String
+  healthStatus        String
+  plantedAt           DateTime
+  expectedHarvestDate DateTime?
+  actualHarvestDate   DateTime?
+  notes               String?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  user                User             @relation(fields: [userId], references: [id])
+  rentalBooking       RentalBooking    @relation(fields: [rentalBookingId], references: [id])
+  trackingLogs        PlantTrackingLog[]
+}
+
+model PlantTrackingLog {
+  id           Int      @id @default(autoincrement())
+  plantId      Int
+  growthStage  String
+  healthStatus String
+  heightCm     Decimal? @db.Decimal(8, 2)
+  logDate      DateTime
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  plant        Plant    @relation(fields: [plantId], references: [id])
 }
 
 model Order {
@@ -134,4 +173,60 @@ model SustainabilityCert {
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
   vendor             VendorProfile @relation(fields: [vendorId], references: [id])
+}
+
+model MarketplaceListing {
+  id               Int                      @id @default(autoincrement())
+  sellerId         Int
+  title            String
+  description      String
+  category         String
+  unitPrice        Decimal                  @db.Decimal(10, 2)
+  quantity         Int
+  status           String
+  location         String
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+  seller           User                     @relation("MarketplaceSellerListings", fields: [sellerId], references: [id])
+  orders           MarketplaceOrder[]
+  transactions     MarketplaceTransaction[]
+}
+
+model MarketplaceOrder {
+  id               Int                      @id @default(autoincrement())
+  listingId        Int
+  buyerId          Int
+  sellerId         Int
+  quantity         Int
+  unitPrice        Decimal                  @db.Decimal(10, 2)
+  totalAmount      Decimal                  @db.Decimal(10, 2)
+  status           String
+  orderedAt        DateTime                 @default(now())
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+  listing          MarketplaceListing       @relation(fields: [listingId], references: [id])
+  buyer            User                     @relation("MarketplaceBuyerOrders", fields: [buyerId], references: [id])
+  seller           User                     @relation("MarketplaceSellerOrders", fields: [sellerId], references: [id])
+  transactions     MarketplaceTransaction[]
+}
+
+model MarketplaceTransaction {
+  id                Int                      @id @default(autoincrement())
+  orderId           Int
+  listingId         Int
+  buyerId           Int
+  sellerId          Int
+  amount            Decimal                  @db.Decimal(10, 2)
+  transactionType   String
+  paymentMethod     String
+  paymentStatus     String
+  transactionDate   DateTime                 @default(now())
+  reference         String?
+  notes             String?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  order             MarketplaceOrder         @relation(fields: [orderId], references: [id])
+  listing           MarketplaceListing       @relation(fields: [listingId], references: [id])
+  buyer             User                     @relation("MarketplaceBuyerTransactions", fields: [buyerId], references: [id])
+  seller            User                     @relation("MarketplaceSellerTransactions", fields: [sellerId], references: [id])
 }
