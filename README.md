@@ -459,17 +459,6 @@ Development mode:
 ```bash
 npm run dev
 ```
-
-## Current Default Server Port
-
-The server currently defaults to:
-
-```text
-3001
-```
-
-This was chosen earlier because port `3000` was already occupied in the local environment.
-
 ## Important Notes
 
 - Prisma migrations still need to be run against a live PostgreSQL instance
