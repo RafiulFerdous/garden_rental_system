@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 const { prisma, closeDatabase } = require("../lib/prisma");
 const { ROLES } = require("../src/constants/roles");
 const { USER_STATUS } = require("../src/constants/user-status");
+const { CERTIFICATION_STATUS } = require("../src/constants/certification-status");
 
 const VENDOR_COUNT = 10;
 const CUSTOMER_COUNT = 10;
@@ -95,6 +96,9 @@ const createVendorsAndProducts = async (hashedPassword) => {
         vendorId: vendorUser.vendorProfile.id,
         certifyingAgency: "Urban Agriculture Board",
         certificationDate: new Date("2026-01-01T00:00:00.000Z"),
+        status: CERTIFICATION_STATUS.APPROVED,
+        reviewedAt: new Date("2026-01-02T00:00:00.000Z"),
+        notes: "Seeded approved certification.",
       },
     });
 

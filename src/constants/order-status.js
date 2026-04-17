@@ -1,0 +1,10 @@
+const ORDER_STATUS = {
+  PENDING: "PENDING",
+  CONFIRMED: "CONFIRMED",
+  CANCELLED: "CANCELLED",
+  DELIVERED: "DELIVERED",
+};
+
+module.exports = {
+  ORDER_STATUS,
+};

@@ -35,6 +35,7 @@ model VendorProfile {
   produces              Produce[]
   rentalSpaces          RentalSpace[]
   orders                Order[]
+  harvests              Harvest[]
   sustainabilityCerts   SustainabilityCert[]
 }
 
@@ -50,6 +51,7 @@ model Produce {
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
   vendor              VendorProfile @relation(fields: [vendorId], references: [id])
+  harvests            Harvest[]
   orders              Order[]
 }
 
@@ -85,6 +87,8 @@ model Order {
   userId     Int
   produceId  Int
   vendorId   Int
+  quantity   Int
+  totalPrice Decimal       @db.Decimal(10, 2)
   status     String
   orderDate  DateTime      @default(now())
   createdAt  DateTime      @default(now())
@@ -94,9 +98,24 @@ model Order {
   vendor     VendorProfile @relation(fields: [vendorId], references: [id])
 }
 
+model Harvest {
+  id          Int           @id @default(autoincrement())
+  produceId   Int
+  vendorId    Int
+  quantity    Int
+  harvestDate DateTime
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  produce     Produce       @relation(fields: [produceId], references: [id])
+  vendor      VendorProfile @relation(fields: [vendorId], references: [id])
+}
+
 model CommunityPost {
   id          Int      @id @default(autoincrement())
   userId      Int
+  title       String
+  category    String
   postContent String
   postDate    DateTime @default(now())
   createdAt   DateTime @default(now())
@@ -109,6 +128,9 @@ model SustainabilityCert {
   vendorId           Int
   certifyingAgency   String
   certificationDate  DateTime
+  status             String
+  reviewedAt         DateTime?
+  notes              String?
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
   vendor             VendorProfile @relation(fields: [vendorId], references: [id])

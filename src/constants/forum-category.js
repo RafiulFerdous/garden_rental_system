@@ -1,0 +1,11 @@
+const FORUM_CATEGORIES = [
+  "GARDENING_TIPS",
+  "URBAN_FARMING",
+  "ECO_FRIENDLY_PRACTICES",
+  "PLANT_CARE",
+  "SOIL_AND_COMPOST",
+];
+
+module.exports = {
+  FORUM_CATEGORIES,
+};

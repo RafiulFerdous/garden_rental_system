@@ -1,0 +1,9 @@
+const CERTIFICATION_STATUS = {
+  PENDING: "PENDING",
+  APPROVED: "APPROVED",
+  REJECTED: "REJECTED",
+};
+
+module.exports = {
+  CERTIFICATION_STATUS,
+};
